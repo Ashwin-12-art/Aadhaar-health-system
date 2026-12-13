@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="premium-card col-12 col-md-8 col-lg-5 text-center" style="border-top: 5px solid #212529;">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-4" style="width: 70px; height: 70px; background: rgba(33, 37, 41, 0.1); color: #212529; font-size: 2rem;">
+            <i class="fa-solid fa-server"></i>
+        </div>
+        <h2 class="fw-bold mb-2">System Administration</h2>
+        <p class="text-muted mb-4">Restricted access to hospital and infrastructure management.</p>
+
+        <form method="POST" action="{{ url_for('admin_login') }}" class="text-start">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+                <label for="username" class="form-label fw-semibold text-muted small text-uppercase">Admin ID</label>
+                <div class="input-group input-group-lg shadow-sm">
+                    <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-user-gear text-muted"></i></span>
+                    <input type="text" class="form-control border-start-0 ps-0" id="username" name="username" placeholder="Root Administrator" required>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label fw-semibold text-muted small text-uppercase">Security Key</label>
+                <div class="input-group input-group-lg shadow-sm">
+                    <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-key text-muted"></i></span>
+                    <input type="password" class="form-control border-start-0 ps-0" id="password" name="password" placeholder="••••••••" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-dark w-100 py-3 rounded-pill fs-5 fw-bold shadow-sm" style="transition: transform 0.2s;">Secure Console Login</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

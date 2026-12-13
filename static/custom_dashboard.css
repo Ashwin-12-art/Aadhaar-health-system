@@ -1,0 +1,342 @@
+:root {
+    --primary-blue: #0A58CA;      /* Tech SaaS primary blue */
+    --hover-blue: #084298;
+    --bg-light: #F8F9FA;          /* Light gray background */
+    --surface-white: #FFFFFF;     /* White card background */
+    --text-main: #212529;         /* Dark gray text */
+    --text-muted: #6C757D;        /* Light muted text */
+    --border-color: #DEE2E6;      /* Subtle borders */
+    --success-green: #198754;
+    --danger-red: #DC3545;
+    
+    --sidebar-width: 250px;
+    --sidebar-width-collapsed: 70px;
+    --navbar-height: 70px;
+    
+    --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);     /* Softer medium shadow */
+    --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.1);      /* Premium large shadow */
+    --transition-fast: 0.2s ease-in-out;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* ---------------- Layout Wrapper ---------------- */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+    min-height: 100vh;
+}
+
+/* ---------------- Sidebar ---------------- */
+#sidebar {
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+    background: var(--surface-white);
+    color: var(--text-main);
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+#sidebar.active {
+    margin-left: calc(-1 * var(--sidebar-width));
+}
+
+#sidebar .sidebar-header {
+    padding: 20px;
+    height: var(--navbar-height);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#sidebar .sidebar-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+#sidebar ul.components {
+    padding: 20px 0;
+}
+
+#sidebar ul li a {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+#sidebar ul li a i {
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+#sidebar ul li.active > a,
+#sidebar ul li a:hover {
+    color: var(--primary-blue);
+    background: rgba(10, 88, 202, 0.05);
+    border-right: 4px solid var(--primary-blue);
+}
+
+/* ---------------- Main Content ---------------- */
+#content {
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    transition: all var(--transition-fast);
+    background-color: var(--bg-light);
+}
+
+#content.active {
+    width: 100%;
+    margin-left: 0;
+}
+
+/* ---------------- Top Navbar ---------------- */
+.top-navbar {
+    height: var(--navbar-height);
+    background: var(--surface-white);
+    padding: 0 30px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.top-navbar .btn-sidebar {
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.top-navbar .btn-sidebar:hover {
+    color: var(--primary-blue);
+}
+
+.top-navbar .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-notification {
+    position: relative;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+}
+
+.nav-notification:hover {
+    color: var(--primary-blue);
+}
+
+.nav-notification .badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    font-size: 0.6rem;
+    padding: 3px 5px;
+}
+
+/* ---------------- Cards & Surfaces ---------------- */
+.premium-card {
+    background: var(--surface-white);
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-md);
+    padding: 25px;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    height: 100%;
+}
+
+.premium-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.premium-card .card-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.premium-card .card-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.icon-blue { background: rgba(10, 88, 202, 0.1); color: var(--primary-blue); }
+.icon-green { background: rgba(25, 135, 84, 0.1); color: var(--success-green); }
+.icon-red { background: rgba(220, 53, 69, 0.1); color: var(--danger-red); }
+
+/* ---------------- Action Callout / Medical Profile ---------------- */
+.profile-stat-box {
+    background: var(--bg-light);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary-blue);
+}
+
+.profile-stat-box.danger-border { border-left-color: var(--danger-red); }
+.profile-stat-box.success-border { border-left-color: var(--success-green); }
+
+.profile-stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.profile-stat-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+}
+
+/* ---------------- Global Inputs & Forms ---------------- */
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-light);
+    font-size: 0.95rem;
+    transition: all var(--transition-fast);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--surface-white);
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.25rem rgba(10, 88, 202, 0.1);
+}
+
+.btn-primary-premium {
+    background-color: var(--primary-blue);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all var(--transition-fast);
+    color: white;
+}
+
+.btn-primary-premium:hover {
+    background-color: var(--hover-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(10, 88, 202, 0.3);
+    color: white;
+}
+
+/* ---------------- Table Styling ---------------- */
+.premium-table {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.premium-table th {
+    background-color: var(--bg-light);
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.premium-table td {
+    padding: 15px;
+    vertical-align: middle;
+    color: var(--text-main);
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+    font-size: 0.95rem;
+}
+
+.premium-table tbody tr {
+    transition: background-color var(--transition-fast);
+}
+
+.premium-table tbody tr:hover {
+    background-color: rgba(10, 88, 202, 0.02);
+}
+
+/* ---------------- Status Badges ---------------- */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-sent {
+    background-color: rgba(25, 135, 84, 0.1);
+    color: var(--success-green);
+}
+
+.status-pending {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: #b08101;
+}
+
+.status-info {
+    background-color: rgba(13, 202, 240, 0.1);
+    color: #087990;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 991px) {
+    #sidebar {
+        margin-left: calc(-1 * var(--sidebar-width));
+    }
+    #sidebar.active {
+        margin-left: 0;
+        box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+    }
+    #content {
+        width: 100%;
+        margin-left: 0;
+    }
+    .top-navbar {
+        padding: 0 15px;
+    }
+}

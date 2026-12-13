@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-dark m-0">Patient Dashboard</h2>
+    <span class="badge bg-primary text-white p-2 rounded-pill"><i class="fa-solid fa-shield-halved me-1"></i> Aadhaar Linked</span>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column: Primary Profile Details -->
+    <div class="col-12 col-xl-4">
+        <div class="premium-card text-center text-xl-start">
+            <div class="d-flex flex-column align-items-center mb-4">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center shadow-sm mb-3" style="width: 80px; height: 80px; font-size: 2.5rem;">
+                    <i class="fa-solid fa-user-injured"></i>
+                </div>
+                <h4 class="fw-bold mb-1">{{ patient.name or 'Please Set Name' }}</h4>
+                <p class="text-muted small fw-semibold">ID: {% if patient.aadhaar %}XXXX-XXXX-{{ patient.aadhaar[-4:] }}{% else %}Not Linked{% endif %}</p>
+            </div>
+            
+            <div class="row g-2 mb-4 text-center">
+                <div class="col-6">
+                    <div class="profile-stat-box {% if patient.blood_group %}success-border{% endif %}">
+                        <div class="profile-stat-label">Blood</div>
+                        <div class="profile-stat-value text-danger"><i class="fa-solid fa-droplet me-1"></i>{{ patient.blood_group or 'N/A' }}</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="profile-stat-box h-100">
+                        <div class="profile-stat-label">Age</div>
+                        <div class="profile-stat-value">{{ patient.age or '--' }} Yrs</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-light border-0 rounded-4 p-3 mb-0">
+                <div class="text-muted small fw-semibold text-uppercase mb-2"><i class="fa-solid fa-phone-volume text-danger me-2"></i>Emergency Contact</div>
+                <div class="fw-bold text-dark fs-5">{{ patient.emergency_contact or 'Not Set' }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Profile Form -->
+    <div class="col-12 col-xl-8">
+        <div class="premium-card">
+            <h5 class="card-title border-bottom pb-3 mb-4"><i class="fa-solid fa-pen-to-square text-primary me-2"></i> Update Medical Records</h5>
+            
+            <form method="POST" action="{{ url_for('patient_dashboard') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label text-muted fw-semibold small text-uppercase">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ patient.name or '' }}" placeholder="Enter full name">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="aadhaar" class="form-label text-muted fw-semibold small text-uppercase">Aadhaar Number <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="aadhaar" name="aadhaar" value="{{ patient.aadhaar or '' }}" maxlength="12" pattern="\d{12}" title="12 digit Aadhaar number" placeholder="12-digit number" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="age" class="form-label text-muted fw-semibold small text-uppercase">Age</label>
+                        <input type="number" class="form-control" id="age" name="age" value="{{ patient.age or '' }}" placeholder="Enter age">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="blood_group" class="form-label text-muted fw-semibold small text-uppercase">Blood Group</label>
+                        <select class="form-select" id="blood_group" name="blood_group">
+                            <option value="">Select Blood Group</option>
+                            <option value="A+" {% if patient.blood_group == 'A+' %}selected{% endif %}>A+</option>
+                            <option value="A-" {% if patient.blood_group == 'A-' %}selected{% endif %}>A-</option>
+                            <option value="B+" {% if patient.blood_group == 'B+' %}selected{% endif %}>B+</option>
+                            <option value="B-" {% if patient.blood_group == 'B-' %}selected{% endif %}>B-</option>
+                            <option value="AB+" {% if patient.blood_group == 'AB+' %}selected{% endif %}>AB+</option>
+                            <option value="AB-" {% if patient.blood_group == 'AB-' %}selected{% endif %}>AB-</option>
+                            <option value="O+" {% if patient.blood_group == 'O+' %}selected{% endif %}>O+</option>
+                            <option value="O-" {% if patient.blood_group == 'O-' %}selected{% endif %}>O-</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="allergies" class="form-label text-muted fw-semibold small text-uppercase">Allergies</label>
+                        <textarea class="form-control" id="allergies" name="allergies" rows="3" placeholder="List any known allergies...">{{ patient.allergies or '' }}</textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="chronic_diseases" class="form-label text-muted fw-semibold small text-uppercase">Chronic Diseases</label>
+                        <textarea class="form-control" id="chronic_diseases" name="chronic_diseases" rows="3" placeholder="List any chronic conditions...">{{ patient.chronic_diseases or '' }}</textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="emergency_contact" class="form-label text-muted fw-semibold small text-uppercase">Emergency Contact Number</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="fa-solid fa-phone text-danger"></i></span>
+                            <input type="tel" class="form-control" id="emergency_contact" name="emergency_contact" value="{{ patient.emergency_contact or '' }}" placeholder="Emergency phone strictly for medical alerts">
+                        </div>
+                    </div>
+
+                    <div class="col-12 mt-4 text-end">
+                        <button type="submit" class="btn btn-primary-premium px-5 py-2"><i class="fa-solid fa-cloud-arrow-up me-2"></i> Save Profile / Sync</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

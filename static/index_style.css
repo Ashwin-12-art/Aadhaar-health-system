@@ -1,0 +1,83 @@
+/* Custom CSS for the index.html page to override/extend Bootstrap */
+
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+    min-height: 65vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Optional background pattern overlay */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-subtitle {
+    font-weight: 300;
+    max-width: 750px;
+    opacity: 0.95;
+}
+
+/* Card Styling */
+.custom-card {
+    transition: all 0.3s ease-in-out;
+    border-radius: 1rem !important;
+}
+
+.custom-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 1.5rem 3rem rgba(0,0,0,0.1) !important;
+}
+
+.icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+}
+
+.custom-card:hover .icon-wrapper {
+    transform: scale(1.1);
+}
+
+.btn-custom {
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-hover-effect {
+    transition: all 0.3s ease;
+}
+
+.btn-hover-effect:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2) !important;
+}

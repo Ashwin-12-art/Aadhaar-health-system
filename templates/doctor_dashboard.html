@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-dark m-0">Doctor Dashboard</h2>
+        <p class="text-muted mb-0">Welcome back, Dr. <span class="fw-bold">{{ doctor_name }}</span></p>
+    </div>
+    <span class="badge bg-success text-white p-2 rounded-pill"><i class="fa-solid fa-hospital-user me-1"></i> Staff
+        Portal</span>
+</div>
+
+<div class="row g-4">
+    <!-- Top Row: Search Section & KPIs -->
+    <div class="col-12 col-xl-8">
+        <div class="premium-card h-100 search-section" style="background: linear-gradient(145deg, #ffffff, #f8f9fa);">
+            <div class="d-flex align-items-center mb-3">
+                <div class="icon-blue card-icon me-3">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h4 class="fw-bold m-0">Retrieve Patient Records</h4>
+            </div>
+            <p class="text-muted mb-4">Instantly load comprehensive medical history linked to Aadhaar.</p>
+
+            <div class="input-group input-group-lg shadow-sm mb-2">
+                <span class="input-group-text bg-white border-end-0 text-primary"><i
+                        class="fa-solid fa-id-card"></i></span>
+                <input type="text" id="search_aadhaar" class="form-control border-start-0 ps-0"
+                    placeholder="Enter 12-digit Patient Aadhaar" maxlength="12">
+                <button onclick="searchPatient()" class="btn btn-primary-premium px-4" type="button">Lookup
+                    Data</button>
+            </div>
+            <div id="search-error" class="text-danger small fw-semibold d-none mt-2">
+                <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                <span id="search-error-text"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-4">
+        <div class="premium-card h-100 d-flex flex-column justify-content-center text-center text-white"
+            style="background: linear-gradient(135deg, var(--primary-blue), var(--hover-blue));">
+            <h1 class="display-4 fw-bold mb-0">Secured</h1>
+            <p class="mb-0 text-white-50 fw-semibold text-uppercase letter-spacing-1">Network Active</p>
+        </div>
+    </div>
+
+    <!-- Hidden Results Container -->
+    <div id="patient-details" class="col-12 d-none transition-fade">
+        <div class="row g-4">
+
+            <!-- Left col: Patient Overview -->
+            <div class="col-12 col-xl-4">
+                <div class="premium-card text-center mb-4">
+                    <div class="rounded-circle bg-light text-primary d-inline-flex align-items-center justify-content-center shadow-sm mb-3"
+                        style="width: 70px; height: 70px; font-size: 2rem;">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h5 id="p-name" class="fw-bold mb-1">Patient Name</h5>
+                    <p class="text-muted small fw-semibold">Patient Found</p>
+
+                    <div class="mt-4 text-start">
+                        <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                            <span class="text-muted small text-uppercase fw-semibold">Age</span>
+                            <span id="p-age" class="fw-bold text-dark">-</span>
+                        </div>
+                        <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                            <span class="text-muted small text-uppercase fw-semibold">Blood Group</span>
+                            <span id="p-bg" class="fw-bold text-danger">-</span>
+                        </div>
+                        <div class="d-flex justify-content-between pb-2 mb-2">
+                            <span class="text-muted small text-uppercase fw-semibold">Emergency</span>
+                            <span id="p-emergency" class="fw-bold text-dark">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-card mb-4" style="border-left: 4px solid var(--danger-red);">
+                    <h6 class="fw-bold mb-3"><i class="fa-solid fa-triangle-exclamation text-danger me-2"></i> Critical
+                        History</h6>
+                    <p class="text-muted small text-uppercase fw-semibold mb-1">Allergies</p>
+                    <p id="p-allergies" class="fw-bold text-dark mb-3">-</p>
+                    <p class="text-muted small text-uppercase fw-semibold mb-1">Chronic Diseases</p>
+                    <p id="p-chronic" class="fw-bold text-dark mb-0">-</p>
+                </div>
+            </div>
+
+            <!-- Right col: Scheduling & Test History -->
+            <div class="col-12 col-xl-8">
+
+                <!-- Schedule Form -->
+                <div class="premium-card mb-4" style="border-top: 4px solid var(--success-green);">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="icon-green card-icon me-3">
+                            <i class="fa-solid fa-calendar-plus"></i>
+                        </div>
+                        <h4 class="fw-bold m-0">Schedule New Diagnostic</h4>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <label class="form-label text-muted small text-uppercase fw-bold">Test Name</label>
+                            <input type="text" id="test_name" class="form-control" placeholder="e.g. CBC Blood Panel">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label text-muted small text-uppercase fw-bold">Date</label>
+                            <input type="date" id="test_date" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small text-uppercase fw-bold">Facility / Lab</label>
+                            <input type="text" id="hospital_name" class="form-control" placeholder="e.g. City Central">
+                        </div>
+                        <div class="col-12 mt-3 text-end">
+                            <button onclick="scheduleTest()" class="btn btn-success px-4 fw-bold shadow-sm">
+                                <i class="fa-solid fa-calendar-check me-2"></i> Confirm Schedule & Setup Alarm
+                            </button>
+                        </div>
+                    </div>
+                    <div id="schedule-msg" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </div>
+
+                <!-- Test History Table -->
+                <div class="premium-card">
+                    <h5 class="fw-bold mb-4"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i> Scheduled
+                        Diagnostics Log</h5>
+                    <div class="table-responsive">
+                        <table class="table premium-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Diagnostic Test</th>
+                                    <th>Facility</th>
+                                    <th>Referred By</th>
+                                    <th>Alarm Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="test-history-body">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentAadhaar = null;
+
+    function searchPatient() {
+        const aadhaar = document.getElementById('search_aadhaar').value.trim();
+        const errorDiv = document.getElementById('search-error');
+        const errorText = document.getElementById('search-error-text');
+        const detailsDiv = document.getElementById('patient-details');
+
+        if (!aadhaar || aadhaar.length !== 12) {
+            errorText.textContent = 'Please enter a valid 12-digit Aadhaar number.';
+            errorDiv.classList.remove('d-none');
+            errorDiv.classList.add('d-block');
+            detailsDiv.classList.add('d-none');
+            detailsDiv.classList.remove('d-block');
+            return;
+        }
+
+        errorDiv.classList.add('d-none');
+        errorDiv.classList.remove('d-block');
+
+        fetch('/get_patient_by_aadhaar', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify({ aadhaar: aadhaar })
+        })
+            .then(response => {
+                return response.json().then(data => {
+                    if (!response.ok) {
+                        throw new Error(data.error || 'Patient not found');
+                    }
+                    return data;
+                });
+            })
+            .then(data => {
+                currentAadhaar = aadhaar;
+
+                document.getElementById('p-name').textContent = data.name || 'Unknown';
+                document.getElementById('p-age').textContent = (data.age ? data.age + ' Yrs' : 'N/A');
+                document.getElementById('p-bg').textContent = data.blood_group || 'N/A';
+                document.getElementById('p-emergency').textContent = data.emergency_contact || 'None Provided';
+                document.getElementById('p-allergies').textContent = data.allergies || 'None recorded';
+                document.getElementById('p-chronic').textContent = data.chronic_diseases || 'None recorded';
+
+                const tbody = document.getElementById('test-history-body');
+                tbody.innerHTML = '';
+
+                if (data.tests && data.tests.length > 0) {
+                    data.tests.forEach(test => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                    <td class="fw-semibold text-muted">${test.test_date}</td>
+                    <td class="fw-bold">${test.test_name}</td>
+                    <td>${test.hospital_name}</td>
+                    <td>Dr. ${test.doctor_name}</td>
+                    <td><span class="status-badge ${test.notified ? 'status-sent' : 'status-pending'}">${test.notified ? '<i class="fa-solid fa-check me-1"></i> Sent' : '<i class="fa-solid fa-clock me-1"></i> Pending'}</span></td>
+                `;
+                        tbody.appendChild(tr);
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">No diagnostic history found for this patient.</td></tr>';
+                }
+
+                detailsDiv.classList.remove('d-none');
+                detailsDiv.classList.add('d-block');
+            })
+            .catch(error => {
+                errorText.textContent = error.message || "An error occurred. Please try again.";
+                errorDiv.classList.remove('d-none');
+                errorDiv.classList.add('d-block');
+                detailsDiv.classList.add('d-none');
+                detailsDiv.classList.remove('d-block');
+            });
+    }
+
+    function scheduleTest() {
+        if (!currentAadhaar) return;
+
+        const testName = document.getElementById('test_name').value.trim();
+        const testDate = document.getElementById('test_date').value;
+        const hospitalName = document.getElementById('hospital_name').value.trim();
+        const msgDiv = document.getElementById('schedule-msg');
+
+        if (!testName || !testDate || !hospitalName) {
+            msgDiv.innerHTML = '<i class="fa-solid fa-triangle-exclamation me-2"></i> Please complete all fields.';
+            msgDiv.className = 'alert alert-danger mt-3 mb-0 d-block';
+            return;
+        }
+
+        fetch('/doctor/schedule_test', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify({
+                patient_aadhaar: currentAadhaar,
+                test_name: testName,
+                test_date: testDate,
+                hospital_name: hospitalName
+            })
+        })
+            .then(response => {
+                if (!response.ok) throw new Error('Server error');
+                return response.json();
+            })
+            .then(() => {
+                msgDiv.innerHTML = '<i class="fa-solid fa-check-circle me-2"></i> Test scheduled & reminder activated.';
+                msgDiv.className = 'alert alert-success mt-3 mb-0 d-block';
+
+                document.getElementById('test_name').value = '';
+                document.getElementById('test_date').value = '';
+                document.getElementById('hospital_name').value = '';
+
+                setTimeout(() => searchPatient(), 1000);
+            })
+            .catch(() => {
+                msgDiv.innerHTML = '<i class="fa-solid fa-triangle-exclamation me-2"></i> Server synchronization failed.';
+                msgDiv.className = 'alert alert-danger mt-3 mb-0 d-block';
+            });
+    }
+</script>
+{% endblock %}

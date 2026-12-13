@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+/* Landing Page Specific Overrides */
+#content {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+.hero-wrapper {
+    text-align: center;
+    padding: 80px 20px;
+}
+.hero-wrapper h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+.hero-wrapper p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+}
+.role-card {
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    height: 100%;
+}
+.role-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(10, 88, 202, 0.15);
+}
+.role-card .icon-box {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: -40px auto 20px auto;
+    font-size: 2rem;
+    color: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.icon-patient { background: linear-gradient(135deg, #0d6efd, #0dcaf0); }
+.icon-doctor { background: linear-gradient(135deg, #198754, #20c997); }
+.icon-admin { background: linear-gradient(135deg, #212529, #6c757d); }
+
+.role-card .card-body {
+    padding: 30px;
+    text-align: center;
+}
+.role-card h3 {
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+</style>
+
+<div class="container pb-5">
+    <div class="hero-wrapper">
+        <div class="d-inline-flex align-items-center bg-white rounded-pill px-4 py-2 shadow-sm mb-4">
+            <span class="badge bg-primary rounded-pill me-2">New</span>
+            <span class="text-muted fw-bold" style="font-size: 0.9rem;">Modern Tech Dashboard Live</span>
+        </div>
+        <h1>Your Health, Always Connected.</h1>
+        <p>A beautifully engineered, Aadhaar-linked emergency healthcare dashboard connecting patients, doctors, and hospitals through seamless digital infrastructure.</p>
+        <a href="#roles" class="btn btn-primary-premium btn-lg rounded-pill px-5">Access Portals <i class="fa-solid fa-arrow-down ms-2"></i></a>
+    </div>
+
+    <!-- Padding for overlap -->
+    <div style="height: 60px;"></div>
+
+    <div id="roles" class="row g-5 justify-content-center px-lg-5">
+        <!-- Patient Form -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card role-card">
+                <div class="icon-box icon-patient">
+                    <i class="fa-solid fa-bed-pulse"></i>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h3>Patient Portal</h3>
+                    <p class="text-muted mb-4 flex-grow-1">Update primary medical profiles, track health stats, and securely link emergency contacts.</p>
+                    <a href="{{ url_for('patient_login') }}" class="btn btn-outline-primary fw-bold rounded-pill w-100 py-2">Login as Patient</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor Form -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card role-card">
+                <div class="icon-box icon-doctor">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h3>Doctor Portal</h3>
+                    <p class="text-muted mb-4 flex-grow-1">Instantly retrieve critical histories during emergencies via Aadhaar and seamlessly schedule diagnostic tests.</p>
+                    <a href="{{ url_for('doctor_login') }}" class="btn btn-outline-success fw-bold rounded-pill w-100 py-2">Login as Doctor</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Form -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card role-card">
+                <div class="icon-box icon-admin">
+                    <i class="fa-solid fa-hospital"></i>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h3>Admin Portal</h3>
+                    <p class="text-muted mb-4 flex-grow-1">Oversee infrastructure, deploy registrations, and facilitate offline data entry operations.</p>
+                    <a href="{{ url_for('admin_login') }}" class="btn btn-outline-dark fw-bold rounded-pill w-100 py-2">Login as Admin</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
